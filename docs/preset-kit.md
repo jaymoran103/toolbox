@@ -1,6 +1,6 @@
 # The preset kit
 
-`lib/preset_kit.py` is the shared frame for a tool that keeps named presets for one thing and lets you pick one. A preset says which elements show, in what order, and the value of each setting. Every tool on the kit has the same command line, files and keys. Four tools are built on it. `statusline-config` and `starship-config` pick which stats and prompt modules show. `ghostty-config` and `terminal-config` set Ghostty's and macOS Terminal's look and feel.
+`lib/preset_kit.py` is the shared frame for a tool that keeps named presets for one thing and lets you pick one. A preset says which elements show, in what order, and the value of each setting. Every tool on the kit has the same command line, files and keys. Three tools are built on it. `statusline-config` picks which stats show. `ghostty-config` and `terminal-config` set Ghostty's and macOS Terminal's look and feel.
 
 ## What a tool supplies
 
@@ -131,7 +131,3 @@ The theme is a `choice` whose options come from a callable: your themes, then Gh
 ## A third example: terminal-config
 
 `bin/terminal-config` does for macOS Terminal what `ghostty-config` does for Ghostty, with the settings Terminal's AppleScript can reach. A preset names a base profile plus changes. With no changes, `applied()` switches to the base profile. With changes, it builds a profile called `toolbox` from the base and the changes. Either way Terminal's default profile, its startup profile and every open tab move to it. AppleScript can't copy a profile's ANSI colours, so `toolbox` keeps Terminal's stock palette. `default` goes back to the profile Terminal used before the tool first ran.
-
-## A fourth example: starship-config
-
-`bin/starship-config` picks which Starship modules show, as `show` elements, over a base config: your own, none, or one of Starship's built-in presets. Each built-in becomes a kit preset of its own. `applied()` writes the base with a new top-level `format` to `~/.local/state/starship-config/active.toml`, and a zsh hook points `STARSHIP_CONFIG` at it before every prompt. Setting `hue` turns on a one-hue theme: each shown module, in order, takes the next of `ramp(n, lightness first, lightness last)` at that hue and strength, written into its table's `style`. The `one-hue` preset starts from your config's modules. With `-H`, the tool overrides `active()`, `set_active()` and `draft_path` to keep the pick and its unsaved changes for one project instead.
